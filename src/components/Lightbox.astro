@@ -1,0 +1,75 @@
+---
+import Window from "./Window.astro";
+
+export type LightBoxImage = {
+  src: string,
+  caption: string,
+  filename: string,
+}
+
+interface Props {
+    images: LightBoxImage[];
+    id: string;
+}
+
+const {images, id="lightbox"} = Astro.props;
+---
+
+<div class="lightbox">
+    <Window
+        isPopover
+        popoverName={id + "-lb"}
+        title={`<${images[0].filename}>` || "<Untitled_Image>"}
+        classes={["lightbox-popover"]}
+        popoverOptions={{
+            isFullScreen: true,
+            alwaysVisible: true,
+        }}
+    >
+        <div class="figure-container">
+            <div class="lightbox-controls">
+                <button
+                    popovertarget={id + "-lb"}
+                    popovertargetaction="show"
+                    class="button button--compact">Lightbox</button
+                >
+                <button
+                    class="button button--compact"
+                    onclick="lightboxPrev(this)">&lt;</button
+                >
+                <div class="pagination">
+                    {
+                    images.map((img, i) => {
+                    const index = i + 1;
+                    return (<button
+                        data-active={index === 1 || null}
+                        data-lb-page={index}
+                        onclick=`lightboxJump(this, ${index})`
+                        class="button button--compact">{index}</button
+                    >)
+                    })
+                    }
+                </div>
+                <button
+                    class="button button--compact"
+                    onclick="lightboxNext(this)">&gt;</button
+                >
+            </div>
+            <div class="figures">
+                {
+                images.map((img, i) => {
+
+                return (
+                <figure data-lb-page={i+1} data-active={i===0 || null}>
+                    <img src={img.src} alt={img.caption} />
+                    <figcaption>
+                        {img.caption}
+                    </figcaption>
+                </figure>
+                )
+                })
+                }
+            </div>
+        </div>
+    </Window>
+</div>

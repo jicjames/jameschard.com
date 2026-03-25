@@ -1,0 +1,14 @@
+a.link {
+    color: var(--secondary-color);
+    transition: color var(--transition-short);
+    filter: var(--drop-shadow-mild);
+    &:hover,
+    &:focus-visible {
+        color: var(--base-color);
+        filter: var(--drop-shadow-intense);
+    }
+}
+/*
+a.link:hover {
+    color: var(--base-color);
+}*/

@@ -1,0 +1,40 @@
+.drop-shadow-1,
+.drop-shadow-2 {
+    background: var(--dot-grid);
+    width: 2rem;
+    height: 2rem;
+}
+
+.pulse-glow {
+    filter: drop-shadow(
+        var(--drop-shadow-x-offset) var(--drop-shadow-y-offset)
+            var(--drop-shadow-blur) var(--drop-shadow-color)
+    );
+
+    animation-name: pulse-drop-shadow;
+    animation-timing-function: linear;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate-reverse;
+
+    /*animation*/
+}
+
+@keyframes pulse-drop-shadow {
+    0% {
+        --drop-shadow-blur: 4px;
+        /*--drop-shadow-color: var(--base-color);*/
+    }
+    100% {
+        --drop-shadow-blur: 1px;
+        /*--drop-shadow-color: var(--base-color);*/
+    }
+}
+
+.drop-shadow-2 {
+    color: transparent;
+
+    &:hover {
+        color: var(--base-color);
+    }
+}

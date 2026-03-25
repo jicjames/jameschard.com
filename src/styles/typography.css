@@ -1,0 +1,41 @@
+html,
+body {
+    /*font-family: var(--font-vt-100);
+    font-family: var(--font-glass-tty);*/
+}
+
+.text-content {
+    /*font-size: 1rem;*/
+    /*letter-spacing: 1px;*/
+    /*font-family: var(--font-vt-100);*/
+}
+
+.text-content {
+    * {
+        font-family: inherit;
+        font-size: inherit;
+        line-height: 1.3;
+    }
+
+    ul li {
+        margin: 0.75rem 0 0 1rem;
+    }
+
+    h2 {
+        margin-top: 2.5rem;
+        font-family: var(--font-glass-tty);
+        text-transform: uppercase;
+        font-size: 1.25rem;
+        filter: var(--drop-shadow-mild);
+    }
+
+    p,
+    li {
+        font-size: 0.875rem;
+    }
+}
+
+::selection {
+    background-color: var(--base-color);
+    color: var(--background-color);
+}

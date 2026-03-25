@@ -1,0 +1,37 @@
+---
+const links = [
+    {
+        label: "Home",
+        url: "/",
+    },
+    {
+        label: "Bio",
+        url: "/bio",
+    },
+    // {
+    //     label: "Projects",
+    //     url: "/projects",
+    // },
+    // {
+    //     label: "Settings",
+    //     url: "/settings",
+    // },
+];
+---
+
+<nav class="footer-nav">
+    <ul class="footer-nav-links">
+        {
+            links.map((data) => (
+                <li
+                    class:list={[
+                        "button",
+                        { active: data.url === Astro.url.pathname },
+                    ]}
+                >
+                    <a href={data.url}>{data.label}</a>
+                </li>
+            ))
+        }
+    </ul>
+</nav>

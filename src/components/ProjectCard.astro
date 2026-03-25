@@ -1,0 +1,36 @@
+---
+import screenshot from "../assets/images/jameschard_website_screenshot.png";
+import {
+    projectDetailKeys,
+    projectDetailMap,
+    type TProjectDetailMap,
+} from "../types/types";
+import DescriptionList from "./DescriptionList.astro";
+import type { LightBoxImage } from "./Lightbox.astro";
+import Lightbox from "./Lightbox.astro";
+
+interface Props {
+    descriptionItems: TProjectDetailMap;
+    images?: LightBoxImage[];
+    id: string;
+}
+
+const { descriptionItems, images = [], id } = Astro.props;
+
+const labelOrder = ["Project Type", "Context", "Status", "Tech"];
+
+const descriptionEntries = labelOrder.map((label) => {
+    const key = projectDetailKeys.find((k) => projectDetailMap[k] === label);
+
+    return {
+        label,
+        value: key ? descriptionItems[key] : "",
+    };
+});
+---
+
+<div class="project-card">
+    <Lightbox id={id} images={images} />
+    <DescriptionList items={descriptionEntries} separator={true} />
+    <slot />
+</div>

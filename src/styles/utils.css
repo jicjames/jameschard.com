@@ -1,0 +1,10 @@
+.flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.dotted-separator {
+    border-bottom: 2px dotted var(--tertiary-color);
+    flex-grow: 1;
+}

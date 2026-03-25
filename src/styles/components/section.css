@@ -1,0 +1,32 @@
+.section {
+    border: 2px solid var(--secondary-color);
+    border-top: none;
+    width: 100%;
+    padding-right: 0;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - 2rem);
+    max-width: 650px;
+
+    &.isolated {
+        margin-bottom: 100%;
+    }
+}
+
+.section-content {
+    overflow-y: auto;
+    backdrop-filter: blur(4px);
+    overflow-x: hidden;
+    padding: 2rem 1rem;
+}
+
+.section-title {
+    margin: -2px;
+    padding: 0.25rem 1rem;
+    color: var(--background-color);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    font-family: var(--font-vt-100);
+    text-transform: uppercase;
+}

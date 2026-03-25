@@ -1,0 +1,73 @@
+---
+import TextContent from "../components/TextContent.astro";
+import TreeList, { type TreeListProps } from "./TreeList.astro";
+import ProjectCard from "./ProjectCard.astro";
+import Window from "./Window.astro";
+import { timelineContent } from "../content/timelineContent";
+import { getCollection, render } from "astro:content";
+const projectCards = await getCollection("projectCards");
+---
+
+<Window title="History" anchorName="--detail-anchor">
+    <TextContent>
+        <p>
+            This timeline is a map of my journey as a developer; web development
+            is actually my second career -- I started in digital marketing and
+            eventually found myself in charge of making a new website for my
+            employer. The rest is history.
+        </p>
+        <p>
+            The "Notable projects" listed below are projects that I consider
+            milestones in my personal growth as a developer. They are a mix of
+            work projects, freelance projects, and personal projects. I was
+            proud of them at the time I completed them.
+        </p>
+        <p>
+            Some of them I'm still proud of. Others are a reminder of how much
+            I've learned since then.
+        </p>
+    </TextContent>
+    {
+        timelineContent.map((item) => (
+            <TreeList
+                title={item.title}
+                children={item.children}
+                description={item.description}
+            />
+        ))
+    }
+    <Fragment slot="popover-content">
+        {
+            projectCards.map(async (proj) => {
+                const { id, title, images } = proj.data;
+
+                const lightboxImages = images.map((i) => ({
+                    src: i.img.src,
+                    caption: i.caption,
+                    filename:
+                        i.img.src.split("/")?.at(-1)?.split("?").at(0) ||
+                        "Unknown_Image.jpg",
+                }));
+
+                const { Content } = await render(proj);
+
+                return (
+                    <Window isPopover popoverName={id} title={title}>
+                        <ProjectCard
+                            descriptionItems={proj.data}
+                            images={lightboxImages}
+                            id={proj.data.id}
+                        >
+                            <TextContent>
+                                <Content />
+                            </TextContent>
+                        </ProjectCard>
+                        <ul slot="footer-content" class="window-controls">
+                            <li>[ESC] Close</li>
+                        </ul>
+                    </Window>
+                );
+            })
+        }
+    </Fragment>
+</Window>

@@ -1,0 +1,209 @@
+@property --drop-shadow-x-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --drop-shadow-y-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0;
+}
+
+@property --drop-shadow-blur {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 4px;
+}
+@property --drop-shadow-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: transparent;
+}
+
+:root {
+    /* colors */
+    /* hardcoded hex value to start, maybe later use okch? */
+    --base-color: #ffaa2f;
+    --secondary-color: oklch(from var(--base-color) 68% 0.16 h / 0.75);
+    --tertiary-color: oklch(from var(--base-color) 80% 0.2 h / 0.2);
+    --background-color: oklch(from var(--base-color) 23% 0.02 h);
+    --background-color-lighter: oklch(from var(--base-color) 23% 0.02 h / 0.3);
+    --drop-shadow-mild: drop-shadow(0 0 4px var(--secondary-color));
+    --drop-shadow-intense: drop-shadow(0 0 6px var(--base-color));
+
+    /* used for grid-border */
+    --conic-grid: conic-gradient(
+        transparent 90deg,
+        var(--base-color) 90deg 180deg,
+        transparent 180deg 270deg,
+        var(--base-color) 270deg 360deg
+    );
+
+    --dot-grid: top left / 3px 3px
+        conic-gradient(
+            var(--secondary-color) 90deg,
+            var(--base-color) 90deg 180deg,
+            var(--secondary-color) 180deg 270deg,
+            var(--base-color) 270deg 360deg
+        );
+
+    /* spacing tokens */ /* starting with hardcoded px values */
+    --spacing-tiny: 6px;
+    --spacing-small: 12px;
+    --screen-x-gap: 2rem;
+
+    /*layout*/
+    --text-content-max-width: 600px;
+    --window-min-width: 400px;
+
+    --safe-area-y-pad: 1rem;
+    --safe-area-x-pad: 1rem;
+
+    /* absolute possible horiztonal limit of content (outer screen container) */
+    --safe-area-width: calc(100vw - (2 * var(--safe-area-x-pad)));
+
+    --content-left-gutter-width: 3rem;
+    --content-area-width: calc(
+        var(--safe-area-width) - var(--content-left-gutter-width)
+    );
+
+    /* font */
+
+    /* normal text */
+    --font-size-medium: 0.875rem;
+
+    /*secondary headings*/
+    --font-size-large: 1.25rem;
+
+    /*primary headings, page titles*/
+    --font-size-xl: 1.5rem;
+
+    /* borders */
+    --border-color: var(--secondary-color);
+    --border-default: 1px solid var(--secondary-color);
+
+    --window-border: 2px solid var(--secondary-color);
+
+    --dashed-border: repeating-linear-gradient(
+            to right,
+            var(--secondary-color),
+            var(--secondary-color) 1px,
+            transparent 1px,
+            transparent 3px
+        )
+        2 / 2px repeat;
+
+    --dashed-border--active: repeating-linear-gradient(
+            to right,
+            var(--base-color),
+            var(--base-color) 1px,
+            transparent 1px,
+            transparent 3px
+        )
+        2 / 2px repeat;
+
+    /*transitions*/
+    --transition-short: 0.2s ease;
+    --transition-fast: 0.1s ease;
+
+    /*drop shadow stuff*/
+    --drop-shadow-color: var(--secondary-color);
+}
+
+@media screen and (max-width: 800px) {
+    :root {
+        --content-left-gutter-width: 0rem;
+    }
+}
+
+/*temp*/
+
+.palette {
+    /*border: 1px solid white;*/
+    display: flex;
+    height: 2rem;
+
+    div {
+        width: 2rem;
+        /*border: 1px solid white;*/
+    }
+}
+
+.palette-main {
+    background: var(--base-color);
+}
+
+.palette-secondary {
+    background: var(--secondary-color);
+}
+
+.palette-tertiary {
+    background: var(--tertiary-color);
+}
+
+.palette-bg {
+    background: var(--background-color);
+}
+
+.linear-gradient {
+    /*border: 1px solid white;*/
+    width: 5rem;
+    height: 2rem;
+    background: repeating-linear-gradient(
+        to right,
+        var(--secondary-color),
+        var(--secondary-color) 0 1px,
+        transparent 1px 2px
+    );
+}
+
+.dashed-border {
+    transition: all var(--transition-short);
+    border-image: var(--dashed-border);
+
+    &:hover {
+        /*background: red;*/
+        border-image: var(--dashed-border--active);
+        filter: var(--drop-shadow-intense);
+    }
+}
+
+.border {
+    margin-left: 2rem;
+    width: 5rem;
+    height: 2rem;
+    border-width: 2px;
+    border-color: var(--secondary-color);
+    border-style: dotted;
+}
+
+.grid {
+    width: 5rem;
+    height: 2rem;
+    background: top left / 1px 2px
+        conic-gradient(
+            transparent 90deg,
+            var(--base-color) 90deg 180deg,
+            transparent 180deg 270deg,
+            var(--base-color) 270deg 360deg
+        );
+}
+
+.grid-border {
+    width: 5rem;
+    height: 2rem;
+    border-image-source: var(--conic-grid);
+    border-image-slice: 8 8;
+    /*border-width: 2;*/
+    border-image-repeat: repeat;
+    border-image-width: 2px;
+}
+
+.bg-dot-grid {
+    background: var(--dot-grid);
+}
+
+.glow-mild {
+    filter: var(--drop-shadow-mild);
+}

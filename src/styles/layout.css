@@ -1,0 +1,94 @@
+/* layout */
+
+/*contains all screen content (header, main content, footer)*/
+.screen-container {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: 3rem 1fr 3rem;
+    row-gap: 1rem;
+    container-type: size;
+    container-name: screen;
+}
+
+/*top header bar*/
+.screen-header {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+}
+/*bottom footer*/
+.screen-footer {
+    margin: 1rem 0;
+    margin-bottom: 2rem;
+    display: flex;
+    height: 2rem;
+    gap: 0.75rem;
+}
+
+/*grid content layout, no-scroll, fills available vertical space*/
+.screen-content {
+    anchor-name: --screen-anchor;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: start;
+    align-content: start;
+    width: 100%;
+    height: 100%;
+    gap: var(--screen-x-gap);
+    padding-left: var(--content-left-gutter-width);
+    overflow: hidden;
+
+    > * {
+        max-width: calc(100% / 2 - (1rem));
+    }
+}
+
+.text-content {
+    max-width: var(--text-content-max-width);
+    /*max-width: 100%;*/
+
+    > * {
+        margin: 1rem 0;
+    }
+
+    > *:first-child {
+        margin-top: 0;
+    }
+}
+
+main {
+    max-width: 100%;
+}
+
+body {
+    position: relative;
+}
+
+.footer-nav {
+    display: flex;
+    align-items: center;
+    margin: 0 0.25rem;
+
+    .footer-nav-links {
+        display: flex;
+        gap: 4rem;
+
+        li:not(:last-child) {
+            position: relative;
+
+            &:after {
+                position: absolute;
+                content: "";
+                width: 2.25rem;
+                height: 0;
+                border-top: 1px solid var(--secondary-color);
+                left: calc(100% + 0.75rem);
+                top: 50%;
+                color: transparent;
+                overflow: hidden;
+            }
+        }
+    }
+}

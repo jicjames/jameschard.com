@@ -1,0 +1,167 @@
+.window {
+    --window-backdrop-brightness: 0.7;
+    --window-backdrop-blur: 5px;
+    --window-backdrop-filter: blur(var(--window-backdrop-blur))
+        brightness(var(--window-backdrop-brightness));
+    border: var(--window-border);
+    min-width: min(var(--window-min-width), var(--content-area-width));
+    border-top: none;
+    width: fit-content;
+    padding-right: 0;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - 2rem);
+    max-width: min(var(--content-area-width), 650px);
+    position: relative;
+
+    &.isolated {
+        margin-bottom: 100%;
+    }
+
+    &.lightbox-popover {
+        --window-backdrop-brightness: 0.3;
+    }
+}
+
+.window-content {
+    overflow-y: scroll;
+    background-color: var(--background-color-lighter);
+    backdrop-filter: var(--window-backdrop-filter);
+    padding: 2rem 1rem;
+    flex-grow: 1;
+}
+
+.window-title {
+    margin: -2px;
+    padding: 0.25rem 1rem;
+    color: var(--background-color);
+    font-size: var(--font-size-xl);
+    letter-spacing: 2px;
+    font-family: var(--font-vt-100);
+    text-transform: uppercase;
+    background: var(--dot-grid);
+    filter: var(--drop-shadow-mild);
+    display: flex;
+    align-items: center;
+
+    .close {
+        opacity: 0.7;
+        color: var(--background-color);
+        border-color: var(--background-color);
+        border-style: dotted;
+        border-width: 2px;
+        font-family: var(--font-vt-100);
+        font-size: var(--font-size-lg);
+        margin-right: -0.5rem;
+        backdrop-filter: brightness(1);
+
+        transition: all var(--transition-fast);
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+            backdrop-filter: brightness(1.15);
+        }
+
+        &:active {
+            backdrop-filter: brightness(0.8);
+        }
+    }
+}
+
+.window-footer {
+    backdrop-filter: var(--window-backdrop-filter);
+    background-color: var(--background-color-lighter);
+    padding: 0.5rem 1rem;
+}
+
+.window-controls {
+    font-size: var(--font-size-medium);
+    font-family: var(--font-vt-100);
+    color: var(--secondary-color);
+    letter-spacing: 2px;
+    display: flex;
+    justify-content: center;
+    text-transform: uppercase;
+}
+
+.window.floating {
+    position-anchor: --detail-anchor;
+    display: none;
+    left: calc(100% + var(--screen-x-gap));
+    /*left: 50%;*/
+    top: 0;
+    margin: 0;
+    inset: auto;
+
+    &.full-screen {
+        &:popover-open {
+            top: calc(anchor(--screen-anchor top) + 1rem);
+            left: calc(anchor(--screen-anchor left) + 2rem);
+            right: calc(anchor(--screen-anchor right) + 2rem);
+            /*bottom: anchor(--screen-anchor bottom);*/
+            max-width: calc(var(--content-area-width) - 4rem);
+            height: calc(anchor-size(--screen-anchor) - 3rem);
+            width: calc(anchor-size(--screen-anchor) - 4rem);
+        }
+    }
+
+    &.always-visible {
+        &:not(:popover-open) {
+            display: flex;
+            border: none;
+            min-width: unset;
+
+            .window-title {
+                display: none;
+            }
+
+            .window-content {
+                padding: 0;
+                backdrop-filter: none;
+                background: none;
+                overflow: hidden;
+                scrollbar-gutter: unset;
+            }
+        }
+    }
+
+    &:popover-open {
+        position: absolute;
+        display: flex;
+        top: anchor(--screen-anchor top);
+        left: calc(anchor(right) + var(--screen-x-gap));
+        right: anchor(--screen-anchor right);
+        max-height: anchor-size(height);
+    }
+
+    @media screen and(max-width: 1148px) {
+    }
+}
+
+@media screen and (max-width: 1148px) {
+    .window.floating:not(.full-screen) {
+        top: calc(anchor(top) + var(--screen-x-gap));
+        left: calc(anchor(left) + var(--screen-x-gap));
+        right: unset;
+
+        &:popover-open {
+            top: calc(anchor(top) + 3rem);
+            left: calc(anchor(left) + var(--screen-x-gap));
+            right: unset;
+        }
+    }
+
+    .window.floating.full-screen {
+        &:popover-open {
+            top: calc(anchor(--screen-anchor top) + 1rem);
+            left: calc(anchor(--screen-anchor left) + 1rem);
+            right: calc(anchor(--screen-anchor right) + 1rem);
+            /*bottom: anchor(--screen-anchor bottom);*/
+            max-width: calc(var(--content-area-width) - 2rem);
+            height: calc(anchor-size(--screen-anchor) - 0rem);
+            width: calc(anchor-size(--screen-anchor) - 0rem);
+        }
+    }
+}

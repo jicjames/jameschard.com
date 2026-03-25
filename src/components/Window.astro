@@ -1,0 +1,71 @@
+---
+interface Props {
+    title: string;
+    isPopover?: boolean;
+    popoverName?: string;
+    anchorName?: string;
+    classes?: string[];
+    popoverOptions?: {
+        isFullScreen?: boolean;
+        alwaysVisible?: boolean;
+    };
+}
+
+const {
+    title,
+    isPopover = false,
+    popoverName,
+    anchorName,
+    classes = [],
+    popoverOptions: { isFullScreen, alwaysVisible } = {},
+} = Astro.props;
+---
+
+<section
+    class:list={[
+        "window",
+        {
+            floating: isPopover,
+            "full-screen": isFullScreen,
+            "always-visible": alwaysVisible,
+        },
+        classes,
+    ]}
+    popover={!!popoverName}
+    style={anchorName && `anchor-name: ${anchorName};`}
+    id={popoverName && popoverName}
+>
+    {
+        isPopover ? (
+            <div class="window-title">
+                <h1>{title}</h1>
+                <button
+                    command="hide-popover"
+                    commandfor={popoverName}
+                    class="close"
+                >
+                    X
+                </button>
+            </div>
+        ) : (
+            <h1 class="window-title">{title}</h1>
+        )
+    }
+    <div class="window-content">
+        <slot />
+    </div>
+    {
+        Astro.slots.has("footer-content") && (
+            <div class="window-footer">
+                <slot name="footer-content" />
+            </div>
+        )
+    }
+    {
+        Astro.slots.has("popover-content") && (
+            <div class="window-hidden-content">
+                <slot name="popover-content" />
+            </div>
+        )
+    }
+</section>

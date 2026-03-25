@@ -1,0 +1,65 @@
+---
+import type { ComponentProps } from "astro/types";
+import type { TimelineKeys } from "../types/types";
+import { projectDetailKeys } from "../types/types";
+
+interface SubTreeContent {
+    text: string;
+    popover?: string; // popover target
+    popoverText?: string; // button text
+}
+
+type SubTreeMap = {
+    [K in TimelineKeys]?: (SubTreeContent | string)[];
+};
+
+export interface Props {
+    title: string;
+    description?: string;
+    defaultExpand?: boolean;
+    children: SubTreeMap;
+}
+
+export type TreeListProps = ComponentProps<typeof TreeList>;
+
+const {
+    description,
+    children = {},
+    defaultExpand = true,
+    title,
+}: Props = Astro.props;
+---
+
+<details class="tree-list" open={defaultExpand}>
+    <summary><span>{title}</span></summary>
+    {description && <p>{description}</p>}
+    {
+        Object.entries(children).map(([key, value]) => (
+            <details open={defaultExpand}>
+                <summary>
+                    <span>{key}</span>
+                </summary>
+                <ul>
+                    {value.map((item) =>
+                        typeof item === "string" ? (
+                            <li>{item}</li>
+                        ) : (
+                            <li>
+                                {item.text}
+                                {item.popover && (
+                                    <button
+                                        popovertarget={item.popover}
+                                        popovertargetaction="show"
+                                        class="button button--compact"
+                                    >
+                                        {item.popoverText ?? "Expand"}
+                                    </button>
+                                )}
+                            </li>
+                        ),
+                    )}
+                </ul>
+            </details>
+        ))
+    }
+</details>

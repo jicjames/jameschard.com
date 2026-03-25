@@ -1,0 +1,91 @@
+[data-theme] {
+    /* colors */
+    color: var(--base-color);
+    a {
+        color: var(--secondary-color);
+    }
+
+    .button {
+        background-color: transparent;
+        transition: all var(--transition-short);
+        border: 1px dotted transparent;
+        text-transform: uppercase;
+        /*color: transparent;*/
+        filter: drop-shadow(
+            var(--drop-shadow-x-offset) var(--drop-shadow-y-offset) 20px
+                currentColor
+        );
+
+        a {
+            padding: 0.5rem;
+            font-family: var(--font-vt-100);
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--base-color);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--base-color);
+            border-color: currentColor;
+            background-color: var(--tertiary-color);
+        }
+
+        &:active:hover {
+            background-color: var(--secondary-color);
+        }
+
+        &.active {
+            background: var(--dot-grid);
+            filter: var(--drop-shadow-mild);
+
+            a {
+                color: var(--background-color);
+            }
+        }
+    }
+
+    body {
+        color: var(--base-color);
+        background-color: var(--background-color);
+    }
+
+    /* typography */
+    a {
+        font-family: var(--font-glass-tty);
+        letter-spacing: 1px;
+    }
+
+    *:focus-visible {
+        outline: 2px dotted var(--secondary-color);
+    }
+
+    .text-content {
+        ul {
+            list-style-type: disc;
+            list-style-position: outside;
+        }
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--secondary-color) transparent;
+    }
+
+    .window-content {
+        scrollbar-gutter: stable;
+    }
+
+    [popover] {
+        background: none;
+        padding: 0;
+        overflow: hidden;
+        color: var(--base-color);
+    }
+}

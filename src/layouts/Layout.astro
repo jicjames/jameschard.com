@@ -1,23 +1,222 @@
+---
+import "../styles/index.css";
+import { Font } from "astro:assets";
+import jic from "../assets/jic.svg";
+import SiteNav from "../components/SiteNav.astro";
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html data-theme lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="generator" content={Astro.generator} />
+        <Font cssVariable="--font-vt-100" preload />
+        <Font cssVariable="--font-glass-tty" preload />
+        <title>JAMESCHARD.COM</title>
+        <script is:inline>
+            function lightboxJump(el, page) {
+                const context = el.closest(".figure-container");
+                const currentFigure = context?.querySelector(
+                    "figure[data-active]",
+                );
+                const currentButton = context?.querySelector(
+                    "button[data-active]",
+                );
+
+                const targetFigure = context?.querySelector(
+                    `figure[data-lb-page='${page}'`,
+                );
+                const targetButton = context?.querySelector(
+                    `button[data-lb-page='${page}'`,
+                );
+
+                currentFigure.removeAttribute("data-active");
+                targetFigure.setAttribute("data-active", true);
+                currentButton.removeAttribute("data-active");
+                targetButton.setAttribute("data-active", true);
+            }
+
+            function lightboxNext(el) {
+                const context = el.closest(".figure-container");
+                const currentFigure = context?.querySelector(
+                    "figure[data-active]",
+                );
+                const currentButton = context?.querySelector(
+                    "button[data-active]",
+                );
+
+                // update buttons
+                const nextButton =
+                    currentButton?.nextElementSibling ||
+                    context?.querySelector("button[data-lb-page]");
+
+                currentButton?.removeAttribute("data-active");
+                nextButton?.setAttribute("data-active", true);
+
+                // update figures
+                const nextFigure =
+                    currentFigure?.nextElementSibling ||
+                    context?.querySelector("figure");
+
+                currentFigure?.removeAttribute("data-active");
+                nextFigure?.setAttribute("data-active", true);
+            }
+
+            function lightboxPrev(el) {
+                const context = el.closest(".figure-container");
+                const currentFigure = context?.querySelector(
+                    "figure[data-active]",
+                );
+                const currentButton = context?.querySelector(
+                    "button[data-active]",
+                );
+
+                // update buttons
+                const nextButton =
+                    currentButton?.previousElementSibling ||
+                    [...context?.querySelectorAll("button[data-lb-page]")].at(
+                        -1,
+                    );
+
+                currentButton?.removeAttribute("data-active");
+                nextButton?.setAttribute("data-active", true);
+
+                // update figures
+                const nextFigure =
+                    currentFigure?.previousElementSibling ||
+                    [...context?.querySelectorAll("figure")].at(-1);
+
+                currentFigure?.removeAttribute("data-active");
+                nextFigure?.setAttribute("data-active", true);
+            }
+        </script>
+    </head>
+    <body>
+        <div class="screen-background">
+            <svg
+                class="bg-svg"
+                width="48"
+                height="48"
+                viewBox="-2 -2 52 52"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <rect
+                    x="17.1034"
+                    y="7.72414"
+                    width="14.3448"
+                    height="7.72414"
+                    fill="#FFAA2F"></rect>
+                <rect
+                    x="17.1034"
+                    y="18.2069"
+                    width="14.3448"
+                    height="11.5862"
+                    fill="#FFAA2F"></rect>
+                <path
+                    d="M48 39.1729H17.1035V32.5518H34.7588V7.72461H48V39.1729Z"
+                    fill="#FFAA2F"></path>
+                <path
+                    d="M48 4.96582H13.2412V41.9307H48V48H0V0H48V4.96582Z"
+                    fill="#FFAA2F"></path>
+            </svg>
+        </div>
+        <div class="screen-container">
+            <header class="screen-header">
+                <div class="header-block header-left"></div>
+                <div class="masthead">
+                    <div class="masthead-logo pulse-glow">
+                        <div class="masthead-logo-inner bg-dot-grid"></div>
+                        <!-- <svg
+                            width="48"
+                            height="48"
+                            viewBox="0 0 48 48"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <rect
+                                x="17.1034"
+                                y="7.72414"
+                                width="14.3448"
+                                height="7.72414"></rect>
+                            <rect
+                                x="17.1034"
+                                y="18.2069"
+                                width="14.3448"
+                                height="11.5862"></rect>
+                            <rect
+                                x="34.7586"
+                                y="7.72414"
+                                width="13.2414"
+                                height="8.27586"></rect>
+                            <rect
+                                x="34.7586"
+                                y="11.0345"
+                                width="13.2414"
+                                height="26.4828"></rect>
+                            <rect width="13.2414" height="46.8965"></rect>
+                            <rect
+                                x="17.1034"
+                                y="32.5517"
+                                width="30.8966"
+                                height="6.62069"></rect>
+                            <rect width="48" height="4.96552"></rect>
+                            <rect y="41.931" width="48" height="6.06897"></rect>
+                        </svg> -->
+                    </div>
+                    <p class="site-name bg-dot-grid glow-mild">
+                        JAMESCHARD.COM
+                    </p>
+                    <nav class="social-nav">
+                        <ul class="social-links">
+                            <li>
+                                <a class="link" href="/" id="">LinkedIn</a>
+                            </li>
+                            <li><a class="link" href="/" id="">Github</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="header-block header-right"></div>
+                <div class="header-block header-right">
+                    <div class="clock">FRI JAN 31 2026 12:39:00 PM</div>
+                </div>
+            </header>
+            <main class="screen-content screen-anchor">
+                <slot />
+
+                <!-- <div class="flex flex-wrap">
+                    <div class="palette">
+                        <div class="palette-main"></div>
+                        <div class="palette-secondary"></div>
+                        <div class="palette-tertiary"></div>
+                    </div>
+                    <div class="palette-bg"></div>
+                    <div class="linear-gradient"></div>
+                    <div class="dashed-border"></div>
+                    <div class="border"></div>
+                    <div class="grid"></div>
+                    <div class="grid-border"></div>
+                    <div class="drop-shadow-1"></div>
+                    <div class="drop-shadow-2"></div>
+                </div> -->
+            </main>
+            <footer class="screen-footer">
+                <div class="footer-left"></div>
+                <nav class="footer-nav">
+                    <SiteNav />
+                    <!-- <ul class="footer-nav-links">
+                        <li class="button active"><a href="/">Home</a></li>
+                        <li class="button"><a href="/bio">Bio</a></li>
+                        <li class="button"><a href="/">Projects</a></li>
+                        <li class="button"><a href="/">Settings</a></li>
+                    </ul> -->
+                </nav><div class="footer-right"></div>
+            </footer>
+        </div>
+    </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<!-- <style></style> -->

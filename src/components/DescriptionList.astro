@@ -1,0 +1,24 @@
+---
+import { projectDetailKeys, projectDetailMap } from "../types/types";
+
+type descriptionListEntry<T extends string> = Record<T, string>;
+
+interface Props {
+    items: descriptionListEntry<string>[];
+    separator: boolean;
+}
+
+const { items, separator = true } = Astro.props;
+---
+
+<dl class:list={["description-list", { separated: separator }]}>
+    {
+        items.map((item) => (
+            <div>
+                <dt>{item.label}</dt>
+                {separator && <span class="dotted-separator" />}
+                <dd>{item.value}</dd>
+            </div>
+        ))
+    }
+</dl>
